@@ -1,26 +1,30 @@
-# 🌱 Smart Agriculture Monitoring & Automated Irrigation System Using IoT
+# ⚡ Smart Home Energy Monitoring & Intelligent Automation System
 
 ## 📌 Project Overview
 
-The **Smart Agriculture Monitoring & Automated Irrigation System** is an IoT-based project designed to improve agricultural monitoring and irrigation management through real-time sensor data collection, wireless communication, cloud integration and automation.
+The **Smart Home Energy Monitoring & Intelligent Automation System** is an IoT-based project designed to monitor household electricity consumption, analyze power usage and support intelligent energy management.
 
-The system uses an ESP32 microcontroller to collect environmental parameters and transmit the data through MQTT communication. Node-RED provides an interactive dashboard for monitoring sensor readings and controlling irrigation operations.
+The system uses an ESP32-based architecture to collect electrical parameters and communicate through the MQTT protocol. Sensor data is processed using Node-RED and visualized through an interactive FlowFuse Dashboard.
 
-Cloud-based data storage and visualization are implemented using ThingSpeak, while MATLAB supports data analysis and visualization.
+The project explores appliance-level energy monitoring, electrical parameter calculations, consumption tracking and automated alerts to identify unusual energy usage and reduce unnecessary power consumption.
 
-The project demonstrates how IoT technologies can be integrated to develop smarter, more efficient and data-driven agricultural solutions.
+Firebase Realtime Database is incorporated for cloud-based data integration, while Home Assistant is used to explore intelligent monitoring and automation.
+
+The objective is to demonstrate how IoT, cloud connectivity and automation can contribute to smarter and more energy-efficient homes.
 
 ---
 
-## 🎯 Objectives
+## 🎯 Project Objectives
 
-- Monitor soil moisture and environmental conditions in real time.
-- Collect temperature, humidity and light intensity readings.
-- Establish wireless communication using MQTT.
-- Develop an interactive monitoring dashboard.
-- Implement automated irrigation based on soil moisture conditions.
-- Store and visualize sensor data using cloud-based services.
-- Explore environmental data analysis for smarter agricultural decisions.
+- Monitor electricity consumption across multiple household appliances.
+- Track voltage and current readings.
+- Calculate apparent power, true power and power factor.
+- Estimate electrical energy consumption over time.
+- Visualize electrical parameters through an interactive dashboard.
+- Establish real-time communication using MQTT.
+- Identify standby power consumption and unusual energy usage.
+- Explore intelligent alerts and home automation.
+- Support better energy awareness and efficient electricity management.
 
 ---
 
@@ -28,162 +32,250 @@ The project demonstrates how IoT technologies can be integrated to develop smart
 
 | Technology | Purpose |
 |---|---|
-| ESP32 | Microcontroller and sensor integration |
-| Wokwi | Circuit simulation and testing |
-| MQTT | Wireless messaging and communication |
+| ESP32 | Microcontroller and data acquisition |
+| Wokwi | ESP32 circuit simulation |
+| MQTT | Real-time messaging and communication |
 | EMQX | MQTT broker |
-| Node-RED | Dashboard development and automation |
-| ThingSpeak | Cloud data storage and visualization |
-| MATLAB | Data analysis and visualization |
-| Open-Meteo API | Weather data integration |
-| Relay Module | Irrigation control simulation |
-| Ultrasonic / Environmental Sensors | Environmental monitoring, where applicable |
+| Node-RED | Data processing and automation flows |
+| FlowFuse Dashboard 2.0 | Interactive energy monitoring dashboard |
+| Firebase Realtime Database | Cloud-based data integration |
+| Home Assistant | Intelligent alerts and automation |
+| JavaScript | Node-RED function logic |
+
+---
+
+## 🔌 Electrical Parameters Monitored
+
+The project focuses on the following electrical parameters:
+
+| Parameter | Description | Unit |
+|---|---|---|
+| Voltage | Electrical potential difference | V |
+| Current | Electrical current consumed | A |
+| Apparent Power | Product of RMS voltage and RMS current | VA |
+| True Power | Actual electrical power consumed | W |
+| Power Factor | Ratio of true power to apparent power | PF |
+| Energy | Accumulated electrical consumption | Wh / kWh |
+
+---
+
+## 🧮 Important Calculations
+
+### 1. Apparent Power
+
+Apparent power represents the product of RMS voltage and RMS current.
+
+**Formula:**
+
+S = Vrms × Irms
+
+Unit: Volt-Ampere (VA)
+
+### 2. True Power
+
+True power represents the actual electrical power consumed by an appliance.
+
+**Formula:**
+
+P = Vrms × Irms × PF
+
+Unit: Watts (W)
+
+### 3. Power Factor
+
+Power factor indicates how effectively electrical power is being utilized.
+
+**Formula:**
+
+PF = P / S
+
+### 4. Energy Consumption
+
+Energy consumption is calculated by accumulating power usage over time.
+
+**Formula:**
+
+E = P × t
+
+For power measured in watts and time in hours:
+
+E (Wh) = P (W) × Time (hours)
+
+Conversion:
+
+1 kWh = 1000 Wh
+
+*Note: The calculations depend on the electrical measurements and simulation values available in the implementation.*
 
 ---
 
 ## 🏗️ System Architecture
 
-The project follows an IoT-based data acquisition and automation architecture.
+The project follows an IoT-based monitoring and communication architecture.
 
-1. **Data Acquisition:** Sensors collect soil moisture and environmental readings.
-2. **Microcontroller Processing:** ESP32 reads and processes sensor data.
-3. **Communication:** MQTT transmits data through the EMQX broker.
-4. **Dashboard:** Node-RED receives and displays the sensor readings.
-5. **Cloud Integration:** ThingSpeak stores and visualizes collected data.
-6. **Data Analysis:** MATLAB supports visualization and analysis of collected data.
-7. **Automation:** Irrigation control is triggered based on soil moisture thresholds.
+**Data Flow:**
+
+1. ESP32 acquires electrical parameter readings through the simulated monitoring setup.
+2. MQTT publishes the collected data.
+3. EMQX acts as the MQTT broker.
+4. Node-RED subscribes to MQTT topics and processes incoming data.
+5. FlowFuse Dashboard displays energy-related parameters.
+6. Firebase Realtime Database is integrated for cloud data handling.
+7. Home Assistant supports alert and automation workflows.
+
+**Architecture:**
+
+ESP32 (Wokwi Simulation)
+
+↓
+
+EMQX MQTT Broker
+
+↓
+
+Node-RED Processing
+
+↓
+
+FlowFuse Dashboard 2.0
+
+↓
+
+Energy Monitoring & Visualization
+
+↓
+
+Firebase / Home Assistant Integration
 
 ---
 
 ## ✨ Key Features
 
-- Real-time environmental monitoring.
-- Soil moisture-based irrigation automation.
-- MQTT-based wireless communication.
-- Interactive Node-RED dashboard.
-- Cloud-based sensor data visualization.
-- MATLAB-based data analysis.
-- Weather data integration.
-- Modular and expandable IoT architecture.
+- Multi-appliance energy monitoring architecture.
+- Electrical parameter monitoring.
+- Apparent and true power calculations.
+- Power factor analysis.
+- Energy consumption estimation.
+- MQTT-based communication.
+- Interactive dashboard with gauges and monitoring widgets.
+- Cloud database integration.
+- Standby power detection logic.
+- Peak power monitoring logic.
+- Appliance cycle completion detection logic.
+- Intelligent energy management and automation workflows.
+
+---
+
+## 🚨 Intelligent Alert Mechanisms
+
+The project incorporates alert logic designed to identify potentially inefficient energy usage.
+
+The planned monitoring conditions include:
+
+**1. Standby Power Detection**
+
+Identifies appliances consuming power unnecessarily during standby conditions.
+
+**2. Appliance Cycle Completion**
+
+Detects a significant reduction in appliance power consumption after an active operating cycle.
+
+**3. Peak Power Detection**
+
+Identifies situations where total power consumption exceeds a configured threshold.
+
+These mechanisms demonstrate how energy monitoring can be extended beyond displaying readings to supporting intelligent energy management.
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-Smart_Agriculture/
+Smart-Home-Energy-Monitoring/
 │
 ├── Code/
-│   └── ESP32 source code
 │
 ├── NodeRedFlow/
-│   └── smart_agriculture_flows.json
+│   └── Smart Home Energy Monitoring flows
 │
 ├── Evidence/
-│   ├── Circuit Simulation/
-│   ├── Sensor Readings/
-│   ├── MQTT Communication/
+│   ├── Circuit_Simulation/
+│   ├── Serial_Monitor/
+│   ├── MQTT_Communication/
 │   ├── Dashboard/
-│   ├── Automation/
-│   └── Cloud Monitoring/
+│   ├── Energy_Calculations/
+│   ├── Firebase/
+│   └── Automation/
 │
 ├── Demo/
-│   └── Project demonstration link
+│   └── Demonstration video link
 │
 └── README.md
 ```
-
-*Note: The folder structure above represents the intended organization of the project. Refer to the actual repository folders for the implemented files.*
 
 ---
 
 ## 🧪 Implementation & Testing
 
-The project was developed and tested through simulation and software integration.
+The project was developed through simulation, communication integration and dashboard development.
 
-The implementation covered:
+The implementation involved:
 
-- ESP32-based sensor data acquisition.
-- Circuit simulation using Wokwi.
-- MQTT communication using EMQX.
-- Data processing and visualization using Node-RED.
-- Dashboard development for monitoring.
-- Automated irrigation logic using relay control.
-- Cloud data integration using ThingSpeak.
-- MATLAB-based data visualization and analysis.
-
----
-
-## 📸 Project Evidence
-
-Screenshots documenting the implementation and testing process are available in the `Evidence` directory.
-
-These include:
-
-- Circuit simulation.
-- ESP32 serial monitor readings.
-- MQTT communication.
-- Node-RED dashboard.
-- Irrigation automation.
-- Cloud monitoring and data visualization.
+- ESP32 circuit simulation using Wokwi.
+- MQTT communication through EMQX.
+- Node-RED flow development.
+- Electrical parameter processing and calculations.
+- FlowFuse Dashboard development.
+- Firebase Realtime Database integration.
+- Alert and automation logic development.
+- Testing and debugging of the complete monitoring workflow.
 
 ---
 
 ## 🎥 Project Demonstration
 
-**Watch the complete project demonstration here:**
+Watch the project demonstration:
 
-[Insert Google Drive Demo Video Link]
+**[Insert Demo Video Link Here]**
 
 ---
 
 ## 🚀 Future Scope
 
-The system can be extended with additional intelligent agricultural capabilities:
+The system can be extended with several advanced capabilities:
 
-- AI-based crop monitoring and recommendations.
-- Predictive irrigation using historical sensor data.
-- Weather-aware irrigation scheduling.
-- Integration of additional soil and environmental sensors.
-- Remote monitoring through a mobile application.
-- Data-driven water consumption optimization.
-- Scalable multi-field agricultural monitoring.
+- Integration of physical energy metering hardware.
+- Real-time monitoring of actual household appliances.
+- AI-based electricity consumption prediction.
+- Personalized energy-saving recommendations.
+- Advanced anomaly detection.
+- Dynamic electricity tariff analysis.
+- Mobile application integration.
+- Automated appliance control.
+- Integration with smart meters and renewable energy systems.
 
 ---
 
 ## 🎓 Learning Outcomes
 
-Through this project, I gained practical experience in:
+This project provided practical exposure to:
 
-- IoT architecture and system integration.
+- Internet of Things architecture.
 - ESP32 microcontroller programming.
-- Sensor interfacing and data acquisition.
 - MQTT communication protocols.
-- Node-RED dashboard development.
-- Cloud integration and data visualization.
-- Automation logic and debugging.
-- MATLAB-based data analysis.
+- Node-RED flow development.
+- Dashboard design and data visualization.
+- Electrical power and energy calculations.
+- Cloud database integration.
+- Automation logic and alert mechanisms.
+- System integration, debugging and testing.
 
 ---
 
 ## 🙏 Acknowledgement
 
-I would like to sincerely thank my mentor **Umesh Yadav** for his valuable guidance and for providing me with the opportunity to work on this meaningful project.
+I would like to sincerely thank my mentor **Umesh Yadav** for his valuable guidance and for providing me with such a meaningful project opportunity.
 
-This experience helped me strengthen my technical skills, improve my problem-solving abilities and gain confidence in implementing IoT concepts practically.
+This experience helped me strengthen my technical skills and build confidence in applying IoT concepts practically.
 
----
-
-## 👩‍💻 Project Information
-
-**Project Title:** Smart Agriculture Monitoring & Automated Irrigation System Using IoT
-
-**Domain:** Internet of Things (IoT) | Smart Agriculture | Automation
-
-**Controller:** ESP32
-
-**Development Approach:** Simulation and Software Integration
-
----
-
-⭐ If you find this project interesting, feel free to explore the repository!
+I look forward to exploring more advanced AI-driven systems and contributing to innovative technological
